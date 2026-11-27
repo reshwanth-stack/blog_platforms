@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Join InkSpace{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">YOUR VOICE MATTERS</p><h1>Create account</h1><p class="muted">Join the community and publish your first story.</p>
+<form method="POST"><label>Username</label><input name="username" minlength="3" maxlength="80" required autocomplete="username"><label>Email</label><input type="email" name="email" required autocomplete="email"><label>Password</label><input type="password" name="password" minlength="8" required autocomplete="new-password"><small>Use at least 8 characters.</small><button class="button full">Create account</button></form>
+<p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></section>{% endblock %}

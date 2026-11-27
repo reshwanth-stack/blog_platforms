@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }} · InkSpace{% endblock %}
+{% block content %}<section class="empty error-page"><p class="eyebrow">ERROR {{ code }}</p><h1>{{ message }}</h1><a class="button" href="{{ url_for('index') }}">Back to home</a></section>{% endblock %}

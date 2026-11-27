@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Explore stories · InkSpace{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">IDEAS WORTH SHARING</p>
+  <h1>Stories connect us.<br><span>What’s your story?</span></h1>
+  <p class="hero-copy">Discover perspectives, share what you know, and join the conversation.</p>
+  {% if current_user %}<a class="button" href="{{ url_for('create_post') }}">Write your first post</a>{% else %}<a class="button" href="{{ url_for('register') }}">Start writing</a>{% endif %}
+</section>
+<section class="section-heading">
+  <div><p class="eyebrow">THE COMMUNITY</p><h2>Latest stories</h2></div>
+  <form class="search" method="GET" action="{{ url_for('index') }}"><input name="q" value="{{ search }}" placeholder="Search posts..."><button class="button small">Search</button></form>
+</section>
+<div class="post-grid">
+{% for post in posts %}
+  <article class="post-card">
+    <p class="post-meta">BY {{ post.author.username|upper }} · {{ post.created_at.strftime('%d %b %Y') }}</p>
+    <h3><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
+    <p class="excerpt">{{ post.content|striptags|truncate(180) }}</p>
+    <div class="card-bottom"><span>{{ post.comments|length }} comments</span><a href="{{ url_for('post_detail', post_id=post.id) }}">Read story →</a></div>
+  </article>
+{% else %}
+  <div class="empty"><h3>No stories found yet</h3><p>Be the first to publish something interesting.</p></div>
+{% endfor %}
+</div>
+{% endblock %}

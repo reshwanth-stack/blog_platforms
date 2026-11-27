@@ -247,8 +247,27 @@ def not_found(_error):
     return render_template("error.html", code=404, message="The page you requested was not found."), 404
 
 
-with app.app_context():
-    db.create_all()
+@app.before_request
+def init_db():
+    if not getattr(app, "_db_initialized", False):
+        try:
+            db.create_all()
+        except Exception as e:
+            app.logger.error(f"Error initializing database: {e}")
+        app._db_initialized = True
+
+
+@app.errorhandler(500)
+def server_error(e):
+    return render_template("error.html", code=500, message=f"Internal Server Error: {str(e)}"), 500
+
+
+try:
+    with app.app_context():
+        db.create_all()
+        app._db_initialized = True
+except Exception as e:
+    app.logger.warning(f"Initial db.create_all() deferred: {e}")
 
 
 if __name__ == "__main__":

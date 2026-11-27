@@ -6,9 +6,19 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 
+import tempfile
+
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-development-secret")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///blog.db").replace("postgres://", "postgresql://")
+
+# In serverless environments (like Vercel AWS Lambda), the filesystem is read-only except tempdir
+if os.environ.get("VERCEL"):
+    db_path = os.path.join(tempfile.gettempdir(), "blog.db").replace("\\", "/")
+    default_db_uri = f"sqlite:///{db_path}"
+else:
+    default_db_uri = "sqlite:///blog.db"
+
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", default_db_uri).replace("postgres://", "postgresql://")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)

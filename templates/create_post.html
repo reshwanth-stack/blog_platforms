@@ -1,2 +1,26 @@
-{% extends "base.html" %}{% block title %}Write a story · InkSpace{% endblock %}
-{% block content %}<section class="editor"><p class="eyebrow">CREATE SOMETHING</p><h1>Write a new post</h1><form method="POST"><label>Title</label><input name="title" maxlength="180" placeholder="Give your story a title..." required><label>Your story</label><textarea name="content" rows="14" placeholder="Start writing here..." required></textarea><div class="editor-actions"><a class="button outline" href="{{ url_for('dashboard') }}">Cancel</a><button class="button">Publish post</button></div></form></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Write a New Post · InkSpace{% endblock %}
+{% block content %}
+<section class="editor">
+  <p class="eyebrow">NEW STORY</p>
+  <h1>Create a New Post</h1>
+  <form method="POST" id="postForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" maxlength="180" placeholder="Give your story an engaging title..." required>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Story Content</label>
+      <textarea id="content" name="content" rows="14" placeholder="Write your thoughts here..." required></textarea>
+    </div>
+
+    <div class="editor-actions">
+      <a class="button outline" href="{{ url_for('dashboard') }}">Cancel</a>
+      <button type="submit" class="button">Publish Story</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

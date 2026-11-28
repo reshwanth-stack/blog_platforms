@@ -1,26 +1,60 @@
 {% extends "base.html" %}
-{% block title %}Explore stories · InkSpace{% endblock %}
+{% block title %}Explore Stories · InkSpace{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">IDEAS WORTH SHARING</p>
+  <p class="eyebrow">IDEAS &amp; PERSPECTIVES</p>
   <h1>Stories connect us.<br><span>What’s your story?</span></h1>
-  <p class="hero-copy">Discover perspectives, share what you know, and join the conversation.</p>
-  {% if current_user %}<a class="button" href="{{ url_for('create_post') }}">Write your first post</a>{% else %}<a class="button" href="{{ url_for('register') }}">Start writing</a>{% endif %}
+  <p class="hero-copy">Discover thoughtful writing, share your knowledge, and connect with people through words.</p>
+  {% if current_user %}
+    <a class="button" href="{{ url_for('create_post') }}">Write a post</a>
+  {% else %}
+    <a class="button" href="{{ url_for('register') }}">Start writing free</a>
+  {% endif %}
 </section>
+
 <section class="section-heading">
-  <div><p class="eyebrow">THE COMMUNITY</p><h2>Latest stories</h2></div>
-  <form class="search" method="GET" action="{{ url_for('index') }}"><input name="q" value="{{ search }}" placeholder="Search posts..."><button class="button small">Search</button></form>
+  <div>
+    <p class="eyebrow">THE COMMUNITY</p>
+    <h2>Latest Stories</h2>
+  </div>
+  <form class="search" method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search by title or content...">
+    <button type="submit" class="button small">Search</button>
+  </form>
 </section>
+
 <div class="post-grid">
 {% for post in posts %}
   <article class="post-card">
-    <p class="post-meta">BY {{ post.author.username|upper }} · {{ post.created_at.strftime('%d %b %Y') }}</p>
-    <h3><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
-    <p class="excerpt">{{ post.content|striptags|truncate(180) }}</p>
-    <div class="card-bottom"><span>{{ post.comments|length }} comments</span><a href="{{ url_for('post_detail', post_id=post.id) }}">Read story →</a></div>
+    <p class="post-meta">BY {{ post['author_username']|upper }} &middot; {{ post['created_at'][:10] }}</p>
+    <h3><a href="{{ url_for('post_detail', post_id=post['id']) }}">{{ post['title'] }}</a></h3>
+    <p class="excerpt">{{ post['content']|striptags|truncate(160) }}</p>
+    <div class="card-bottom">
+      <span>{{ post['comment_count'] }} comment{% if post['comment_count'] != 1 %}s{% endif %}</span>
+      <a href="{{ url_for('post_detail', post_id=post['id']) }}">Read story &rarr;</a>
+    </div>
   </article>
 {% else %}
-  <div class="empty"><h3>No stories found yet</h3><p>Be the first to publish something interesting.</p></div>
+  <div class="empty">
+    <h3>No stories found</h3>
+    <p>Try a different search term or publish the very first post.</p>
+    {% if current_user %}
+      <a class="button small" href="{{ url_for('create_post') }}">Write a post</a>
+    {% endif %}
+  </div>
 {% endfor %}
 </div>
+
+{% if total_pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page > 1 %}
+    <a class="button outline small" href="{{ url_for('index', page=page-1, q=search) }}">&larr; Previous</a>
+  {% endif %}
+  <span class="page-info">Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}
+    <a class="button outline small" href="{{ url_for('index', page=page+1, q=search) }}">Next &rarr;</a>
+  {% endif %}
+</nav>
+{% endif %}
+
 {% endblock %}

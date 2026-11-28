@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
-echo Starting Blog Platform...
+echo Starting InkSpace Blog Platform...
 python app.py
 pause

@@ -2,6 +2,10 @@
 
 A full-stack, responsive Blog Platform built with Python Flask and SQLite.
 
+🌐 **Live Website**: [https://blog-platforms-three.vercel.app](https://blog-platforms-three.vercel.app)
+
+---
+
 ## Features
 
 - **Authentication & Security**:

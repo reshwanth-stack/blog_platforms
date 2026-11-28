@@ -14,12 +14,22 @@ from flask import (
     flash,
     jsonify,
     abort,
+    send_from_directory,
     g
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+
+app = Flask(__name__, static_folder=STATIC_DIR, template_folder=TEMPLATES_DIR)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-development-secret-key-123456")
+
+# Explicit static fallback for serverless environments
+@app.route("/static/<path:filename>")
+def serve_static(filename):
+    return send_from_directory(STATIC_DIR, filename)
 
 # Database path determination
 # If running in serverless (e.g. Vercel), use tempfile; otherwise local database.db
